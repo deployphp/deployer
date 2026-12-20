@@ -19,6 +19,7 @@
 * [Newrelic Recipe](/docs/contrib/newrelic.md)
 * [Npm Recipe](/docs/contrib/npm.md)
 * [Ntfy Recipe](/docs/contrib/ntfy.md)
+* [Paymos Recipe](/docs/contrib/paymos.md)
 * [Phinx Recipe](/docs/contrib/phinx.md)
 * [Php-fpm Recipe](/docs/contrib/php-fpm.md)
 * [Rabbit Recipe](/docs/contrib/rabbit.md)

@@ -541,8 +541,9 @@ task('magento:set_cache_prefix', function () {
     $tmpConfigFile = tempnam(sys_get_temp_dir(), 'deployer_config');
     download('{{deploy_path}}/shared/' . ENV_CONFIG_FILE_PATH, $tmpConfigFile);
     $envConfigArray = include($tmpConfigFile);
-    //set prefix to `alias_releasename_`
-    $prefixUpdate = get('alias') . '_' . get('release_name') . '_';
+    //set prefix to `alias_releasename_`, Magento only allows [a-zA-Z0-9_] in cache ids
+    $alias = preg_replace('/[^a-zA-Z0-9_]/', '_', get('alias'));
+    $prefixUpdate = $alias . '_' . get('release_name') . '_';
 
     //check for preload keys and update
     if (isset($envConfigArray['cache']['frontend']['default']['backend_options']['preload_keys'])) {
@@ -550,7 +551,7 @@ task('magento:set_cache_prefix', function () {
         $preloadKeys = $envConfigArray['cache']['frontend']['default']['backend_options']['preload_keys'];
         $newPreloadKeys = [];
         foreach ($preloadKeys as $preloadKey) {
-            $newPreloadKeys[] = preg_replace('/^' . $oldPrefix . '/', $prefixUpdate, $preloadKey);
+            $newPreloadKeys[] = preg_replace('/^' . preg_quote($oldPrefix, '/') . '/', $prefixUpdate, $preloadKey);
         }
         $envConfigArray['cache']['frontend']['default']['backend_options']['preload_keys'] = $newPreloadKeys;
     }
